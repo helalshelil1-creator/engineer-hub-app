@@ -105,7 +105,7 @@ const TOOLS = [
         category: "platform",
         icon: "cpu",
         desc: "نسخة المكتب من محاكي دوائر الكنترول — فاريك، أوتوترانس، تايمر يومي، فريكوينسي ميتر، وحساب هبوط الجهد.",
-        url: "https://control-circuit-simulator-6ary.vercel.app/",
+        url: "https://control-circuit-sim.vercel.app/",
         badge: "NEW"
     },
     {
