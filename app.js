@@ -185,7 +185,7 @@ Object.keys(FULL_SYSTEMS).forEach(k=>ART.push({id:'fs_'+k,title:FULL_SYSTEMS[k].
 Object.keys(MOCK_QUESTIONS).forEach(k=>ART.push({id:'mq_'+k,title:'مقابلة: '+MOCK_QUESTIONS[k].title,en:MOCK_QUESTIONS[k].questions.length+' سؤال',cat:'مقابلات',quiz:k}));
 let lcat='',lq='';
 function lrows(){return ART.filter(a=>(!lcat||a.cat==lcat)&&(!lq||(a.title+a.en).toLowerCase().includes(lq.toLowerCase()))).map(a=>`<button class="cr" onclick="artOpen('${a.id}')"><span class="ci" style="background:linear-gradient(135deg,#bae6fd,#0891b2)">${a.quiz?'🎯':a.cat=='الأنظمة'?'🏗️':'📘'}</span><b>${esc2(a.title)}<small>${esc2(a.en)} · ${a.cat}</small></b>${I.ch}</button>`).join('')||'<p class="foot">لا توجد نتائج</p>'}
-V.library=()=>`<div class="ttl">المكتبة</div><div class="srch">${I.search}<input placeholder="ابحث في ${ART.length} موضوع" oninput="lq=this.value;document.getElementById('lg').innerHTML=lrows()"></div><div class="chips">${[['','الكل'],['مقالات هندسية','مقالات'],['الأنظمة','الأنظمة'],['مقابلات','مقابلات']].map(c=>`<button class="chip ${lcat==c[0]?'on':''}" onclick="lcat='${c[0]}';document.querySelectorAll('.chips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');document.getElementById('lg').innerHTML=lrows()">${c[1]}</button>`).join('')}</div><div class="cl" id="lg">${lrows()}</div><div class="foot" style="padding-bottom:30px"></div>`;
+V.library=()=>`<div class="ttl">المكتبة</div><div class="srch">${I.search}<input placeholder="ابحث في ${ART.length} موضوع" oninput="lq=this.value;document.getElementById('lg').innerHTML=lrows()"></div><div class="chips">${[['','الكل'],['مقالات هندسية','مقالات'],['الأنظمة','الأنظمة'],['مراجع','مراجع'],['مقابلات','مقابلات']].map(c=>`<button class="chip ${lcat==c[0]?'on':''}" onclick="lcat='${c[0]}';document.querySelectorAll('.chips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');document.getElementById('lg').innerHTML=lrows()">${c[1]}</button>`).join('')}</div><div class="cl" id="lg">${lrows()}</div><div class="foot" style="padding-bottom:30px"></div>`;
 function artOpen(id){const a=ART.find(x=>x.id==id);if(a.quiz)return quiz(a.quiz);openSheet(esc2(a.title),a.html())}
 let QZ=null;
 function quiz(k){const q=MOCK_QUESTIONS[k];QZ={k,i:0,list:q.questions.slice().sort(()=>Math.random()-.5)};qshow(true)}
@@ -195,3 +195,42 @@ const _detail2=detail;
 detail=function(k){const hc=MAPC[k]?cardsHTML(MAPC[k]):(MAPF[k]&&FULL_SYSTEMS[MAPF[k]]?fullHTML(FULL_SYSTEMS[MAPF[k]])+(k=='power'?`<div class="art"><h5>مواضيع القوى بالتفصيل</h5>${cardsHTML(SYS_TOPICS.power)}</div>`:''):null);
 if(k=='int'){openSheet('أكاديمية المقابلات',`<div class="cl" style="padding-top:14px">${Object.keys(MOCK_QUESTIONS).map(x=>`<button class="cr" onclick="quiz('${x}')"><span class="ci" style="background:linear-gradient(135deg,#bae6fd,#0891b2)">🎯</span><b>${esc2(MOCK_QUESTIONS[x].title)}<small>${MOCK_QUESTIONS[x].questions.length} سؤال</small></b>${I.ch}</button>`).join('')}</div>`);return}
 if(!hc)return _detail2(k);const t=T[k];openSheet(t[0],`<div class="hero" style="background-image:url(${t[1]})"><h4>${t[0]}</h4></div>${MAPC[k]?`<div class="art">${hc}</div>`:hc}<div style="height:16px"></div>`)};
+/* ===== SVG icons + more native data ===== */
+const SV=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const ICN={elec:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',fire:'<path d="M12 22c4 0 7-2.700 7-7 0-3-2-5-3-7-1 2-2 2.500-3 2.500C14 7 12 4 11 2 8 5 5 9 5 15c0 4.300 3 7 7 7z"/>',hvac:'<path d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9M9 4l3 2 3-2M9 20l3-2 3 2"/>',plumb:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',build:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',misc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.500"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M9 7h6"/>',sys:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'};
+const ic2=k=>SV(ICN[k]||ICN.misc);
+ALL.forEach(c=>{c.ek=c.cat=='elec'?'elec':c.cat=='fire'?'fire':c.cat=='hvac'?'hvac':c.cat=='plumb'?'plumb':c.cat=='build'?'build':'misc'});
+ccards=function(){const L=ALL.filter(c=>(!ccat||c.cat==ccat)&&(!cq||c.name.toLowerCase().includes(cq.toLowerCase())));
+return `<div class="cnt">${L.length} حاسبة</div><div class="cl">${L.map(c=>`<button class="cr" onclick="calcOpen('${c.id}')"><span class="ci" style="background:${c.bg}">${ic2(c.ek)}</span><b>${c.name}<small>${c.gname}</small></b>${I.ch}</button>`).join('')||'<p class="foot">لا توجد نتائج</p>'}</div>`};
+const _co=calcOpen;calcOpen=function(id){_co(id);const c=ALL.find(x=>x.id==id),h=document.querySelector('.sheet .hero');if(h){const sp=h.querySelector('span');if(sp)sp.outerHTML=ic2(c.ek).replace('<svg','<svg class="big"')}};
+lrows=function(){return ART.filter(a=>(!lcat||a.cat==lcat)&&(!lq||(a.title+a.en).toLowerCase().includes(lq.toLowerCase()))).map(a=>`<button class="cr" onclick="artOpen('${a.id}')"><span class="ci" style="background:linear-gradient(135deg,#7dd3fc,#0891b2)">${ic2(a.quiz?'target':a.cat=='الأنظمة'?'sys':'book')}</span><b>${esc2(a.title)}<small>${esc2(a.en)} · ${a.cat}</small></b>${I.ch}</button>`).join('')||'<p class="foot">لا توجد نتائج</p>'};
+cardsHTML=function(a){return a.map(c=>`<div class="kc"><h6>${esc2(c.t)}<small>${esc2(c.en||'')}</small></h6><p>${esc2(c.d)}</p>${(c.pts||[]).length?`<ul>${c.pts.map(p=>`<li>${esc2(p)}</li>`).join('')}</ul>`:''}</div>`).join('')};
+/* generic renderer */
+const TK=['title','t','name','n','q','topic','code','ar','step','no','year','what'];
+function gen(v,top){if(v==null)return'';if(typeof v!='object')return esc2(v);
+if(Array.isArray(v)){if(!v.length)return'';if(v.every(x=>typeof x!='object'))return `<ul>${v.map(x=>`<li>${esc2(x)}</li>`).join('')}</ul>`;
+if(v.every(Array.isArray))return `<table class="gt">${v.map(r=>`<tr>${r.map(c=>`<td>${esc2(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+return v.map(o=>typeof o!='object'?`<div class="kc">${esc2(o)}</div>`:card(o)).join('')}
+return Object.keys(v).map(k=>`<div class="lab">${esc2(k)}</div>${gen(v[k])}`).join('')}
+function card(o){const tk=TK.find(k=>typeof o[k]=='string'||typeof o[k]=='number');const rest=Object.keys(o).filter(k=>k!=tk&&!['id','icon','ico','color','progress'].includes(k));
+return `<div class="kc">${tk?`<h6>${esc2(o[tk])}</h6>`:''}${rest.map(k=>{const x=o[k];return typeof x=='object'&&x?`<div class="lab">${esc2(k)}</div>${gen(x)}`:`<p><span class="lab">${esc2(k)}</span> ${esc2(x)}</p>`}).join('')}</div>`}
+function mto(){return Object.keys(MTO_CATEGORIES).map(k=>{const it=MTO_CATEGORIES[k].items||[];return `<div class="blk"><h6>${esc2(k)}</h6><table class="gt"><tr><th>البند</th><th>الكمية</th><th>الوحدة</th><th>السعر</th><th>الإجمالي</th></tr>${it.map(i=>`<tr><td>${esc2(i.name)}</td><td>${i.qty}</td><td>${esc2(i.unit)}</td><td>${i.rate}</td><td>${(i.qty*i.rate).toLocaleString('en')}</td></tr>`).join('')}</table></div>`}).join('')}
+const vl=t=>VIDEO_LESSONS.filter(x=>!t||new RegExp(t,'i').test(x.topic+x.title));
+const HD={revit:()=>[['عن البرنامج',SOFTWARE_DETAIL.Revit],['دروس فيديو',vl('Revit')],['خارطة طريق مهندس BIM',SOFTWARE_ROADMAPS['bim-engineer']]],
+acad:()=>[['عن البرنامج',SOFTWARE_DETAIL.AutoCAD],['دروس فيديو',vl('AutoCAD')],['بلوكات CAD',DOWNLOADS_DATA['CAD Blocks']]],
+soft:()=>[['البرامج',SOFTWARE],['تفاصيل البرامج',SOFTWARE_DETAIL],['خرائط الطريق',SOFTWARE_ROADMAPS]],
+bim:()=>[['مراحل المشروع',WORKFLOW_DETAIL],['عائلات Revit',DOWNLOADS_DATA['Revit Families']]],
+codes:()=>[['الأكواد',CODES],['قواعد الكود',CODE_RULES],['مقارنة الأكواد',CODE_COMPARISONS]],
+boq:()=>[['__mto']],qa:()=>[['خطة الفحص ITP',ITP_DATA],['بنود الفحص',INSPECTION_ITEMS],['نماذج الاختبار',TC_FORMS]],
+rfi:()=>[['سجل المخططات',DRAWING_REGISTER_DATA],['حقول التقرير',REPORT_FIELDS]],sub:()=>[['التسليم',HANDOVER_ITEMS],['قوالب',DOWNLOADS_DATA.Templates]],
+shop:()=>[['مخططات التنفيذ',SHOP_DRAWINGS]],check:()=>[['بنود الفحص',INSPECTION_ITEMS],['بنود التسليم',HANDOVER_ITEMS]],test:()=>[['نماذج الاختبار',TC_FORMS]],
+meth:()=>[['خطة الفحص ITP',ITP_DATA],['مراحل العمل',WORKFLOW_DETAIL]],design:()=>[['تفاصيل التصميم',DETAILS_LIB]],det:()=>[['التفاصيل',DETAILS_LIB],['مقارنات',COMPARISONS]],
+mist:()=>[['أخطاء شائعة',MISTAKES],['حوادث وإخفاقات',FAILURES]],res:()=>[['قنوات',YOUTUBE_CHANNELS],['قاموس',DICTIONARY]],cards:()=>[['القاموس',DICTIONARY]],
+career:()=>[['مسارات مهنية',CAREER_ROADMAPS],['خرائط طريق البرامج',SOFTWARE_ROADMAPS]],lib:()=>[['المعادلات',FORMULAS_LIB],['القاموس',DICTIONARY]],enc:()=>[['القاموس',DICTIONARY],['المعادلات',FORMULAS_LIB]],site:()=>[['مراحل العمل',WORKFLOW_DETAIL]]};
+function hdHTML(k){return '<div class="art">'+HD[k]().map(([t,d])=>t=='__mto'?`<p style="margin:6px 0;font-size:12px;color:#64748b">الأسعار تقديرية للتوضيح.</p>`+mto():`<div class="blk"><h6>${esc2(t)}</h6></div>${gen(d)}`).join('')+'</div>'}
+const _detail3=detail;
+detail=function(k){if(HD[k]&&!MAPC[k]&&!MAPF[k]&&k!='int'){const t=T[k];openSheet(t[0],`<div class="hero" style="background-image:url(${t[1]})"><h4>${t[0]}</h4></div>${hdHTML(k)}<div style="height:16px"></div>`);return}_detail3(k)};
+[['codes','الأكواد والمعايير'],['mist','الأخطاء الشائعة وإخفاقات'],['boq','BOQ والحصر'],['qa','الجودة QA/QC'],['revit','ريفيت'],['acad','أوتوكاد'],['soft','أكاديمية البرامج'],['lib','معادلات وقاموس']].forEach(([k,t])=>ART.push({id:'hd_'+k,title:t,en:'Reference',cat:'مراجع',html:()=>hdHTML(k)}));
+const _ao=artOpen;
+lrows=(function(old){return old})(lrows);
+V.library=(o=>()=>o().replace("['الأنظمة','الأنظمة']","['الأنظمة','الأنظمة']"))(V.library);
