@@ -274,3 +274,17 @@ function toolsList(){listKC('أدوات إضافية',T.tools[1],TOOLS,x=>`<div 
 function distList(){listKC('ملف التوزيع',T.dist[1],DIST_CARDS,x=>`<div class="kc"><h6>${esc2(x.t)}</h6><p>${esc2(x.d)}</p></div>`)}
 const _detail5=detail;
 detail=function(k){const m={prod:prodList,spec:specList,theory:theoryRoot,tools:toolsList,dist:distList};if(m[k]){m[k]();return}_detail5(k)};
+/* ===== round 9: scroll feel ===== */
+(function(){
+const fab=document.createElement('button');fab.className='fab';fab.setAttribute('aria-label','للأسفل');fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+fab.onclick=()=>scrollBy({top:innerHeight*.8,behavior:'smooth'});document.body.append(fab);
+let raf=0;function onS(){raf=0;const y=scrollY;if(window.rvCheck)rvCheck();document.body.classList.toggle('sc',y>6);
+fab.classList.toggle('on',(cur=='home'||cur=='services')&&y+innerHeight<document.documentElement.scrollHeight-260&&!document.querySelector('.sheet'));
+document.querySelectorAll('.ban').forEach(b=>{const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const o=((r.top+r.height/2)/innerHeight-.5);b.style.backgroundPosition='center '+(50+o*22)+'%'})}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onS)},{passive:true});
+function rvCheck(){document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.97)el.classList.add('in')})}
+function hooks(){document.querySelectorAll('#view .sec,#view .tile,#view .usage,#view .hs,#view .dots,#view .tiles4,#view .ord,#view .wide,#view .cp,#view .row,#view .cc,#view .cr').forEach((el,i)=>{if(el.closest('.sheet'))return;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms'});rvCheck();setTimeout(rvCheck,120);setTimeout(rvCheck,900);onS();
+const ic=document.querySelector('.icons');clearInterval(window.__ic);if(ic){let pause=0;['touchstart','pointerdown','wheel'].forEach(ev=>ic.addEventListener(ev,()=>pause=Date.now()+7000,{passive:true}));
+window.__ic=setInterval(()=>{if(Date.now()<pause||cur!='home'||document.hidden)return;const w=ic.firstElementChild.offsetWidth+10;const max=ic.scrollWidth-ic.clientWidth;const rtl=getComputedStyle(ic).direction=='rtl';let p=Math.abs(ic.scrollLeft);p=p+w>=max-4?0:p+w;ic.scrollTo({left:(rtl?-1:1)*p,behavior:'smooth'})},3200)}}
+const _g9=go;go=function(p){_g9(p);hooks()};hooks();
+})();
