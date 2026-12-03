@@ -104,6 +104,34 @@ function usage(){openSheet('استخدامي',`<div class="xrow" style="border:0
 <div class="xrow"><b>إضافات</b>محاكي دوائر الكنترول المجاني<div class="bar"><i style="width:100%"></i></div><small style="color:var(--mu)">متاح الآن</small></div><div class="xrow"><b>تحديث الأسعار</b>أسعار السوق المصري تتجدد كل أسبوع<div class="bar"><i style="width:70%"></i></div></div><button class="cta" onclick="closeSheet();go('calc')">${I.bolt} افتح الحاسبات</button>`)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href],button.mng');if(!a)return;if(a.classList.contains('mng')){e.preventDefault();e.stopImmediatePropagation();usage();return}
 const h=a.getAttribute('href');if(a.classList.contains('rc')&&a.closest('.usage')){e.preventDefault();e.stopImmediatePropagation();embed('calc');return}
+if(a.dataset.more){e.preventDefault();e.stopImmediatePropagation();openSheet('كل الحاسبات',`<iframe src="${h}"></iframe>`,true);return}
 const k=U2K[h];if(k&&!a.closest('.sh')){e.preventDefault();detail(k)}},true);
 document.querySelectorAll('.mng').forEach(b=>b.onclick=null);
 (function(){const q=new URLSearchParams(location.search);if(q.get('d'))setTimeout(()=>{try{detail(q.get("d"))}catch(e){document.title="ERR "+e.message}},1100);if(q.get('u'))setTimeout(usage,1100);if(q.get('e'))setTimeout(()=>embed(q.get('e')),1100)})();
+/* ===== native calculators ===== */
+const CC={design:'التصميم',takeoff:'الحصر',construction:'الإنشاءات',mep:'MEP',protection:'الحماية'};
+let ccat='',cq='';
+const cimg=c=>c.img||'assets/hub/v2/calculators.webp';
+function ccards(){return CALCULATORS.filter(c=>(!ccat||c.category==ccat)&&(!cq||(c.name+c.desc+(c.nameEn||'')).toLowerCase().includes(cq.toLowerCase()))).map(c=>`<button class="cc" onclick="calcOpen('${c.id}')"><i style="background-image:url(${cimg(c)})"></i><b>${c.name}</b><small>${(c.desc||'').slice(0,60)}</small></button>`).join('')||'<p class="foot">لا توجد نتائج</p>'}
+V.calc=()=>`<div class="ttl">الحاسبات</div><div class="srch">${I.search}<input placeholder="ابحث في الحاسبات" oninput="cq=this.value;document.getElementById('cg').innerHTML=ccards()"></div>
+<div class="chips"><button class="chip ${ccat?'':'on'}" onclick="cset(this,'')">الكل</button>${Object.keys(CC).map(k=>`<button class="chip ${ccat==k?'on':''}" onclick="cset(this,'${k}')">${CC[k]}</button>`).join('')}</div>
+<div class="cgrid" id="cg">${ccards()}</div><div class="note">${I.shield}<div><b>احسب بأمان</b>راجع النتائج مع الكود المعتمد قبل التنفيذ. هذه حاسبات تقديرية.</div></div>
+<div class="list" style="margin-top:6px"><h3>المزيد من الحاسبات</h3><a class="row" href="${H}calculators.html" data-more="1"><img src="assets/hub/v2/calculators.webp" alt="">كل الحاسبات (أكثر من 150)${I.ch}</a></div>`;
+function cset(b,k){ccat=k;document.querySelectorAll('.chips .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('cg').innerHTML=ccards()}
+function calcOpen(id){const c=CALCULATORS.find(x=>x.id==id);if(c.externalUrl&&!c.inputs){openSheet(c.name,`<iframe src="${H}${c.externalUrl}"></iframe>`,true);return}
+const f=c.inputs.map(i=>`<div class="fld"><label>${i.label} ${i.unit?`<em>(${i.unit})</em>`:''}</label>${i.type=='select'?`<select id="f_${i.id}">${i.options.map(o=>`<option value="${o.value}" ${i.default==o.value?'selected':''}>${o.label}</option>`).join('')}</select>`:`<input id="f_${i.id}" type="number" inputmode="decimal" step="${i.step||'any'}" ${i.min!==undefined?`min="${i.min}"`:''} ${i.max!==undefined?`max="${i.max}"`:''} value="${i.default!==undefined?i.default:''}" placeholder="${i.placeholder||''}"></div>`.replace('</div>','')}</div>`).join('');
+openSheet(c.name,`<div class="hero" style="background-image:url(${cimg(c)});aspect-ratio:2.4"><h4>${c.name}</h4></div><p class="d">${c.desc||''}</p>${f}<button class="cta" onclick="calcRun('${id}')">${I.bolt} احسب</button><div id="rs"></div>`)}
+function calcRun(id){const c=CALCULATORS.find(x=>x.id==id),v={};c.inputs.forEach(i=>{const e=document.getElementById('f_'+i.id);v[i.id]=e.value});
+let r;try{r=c.calculate(v)}catch(e){r={error:'تحقق من المدخلات'}}const o=document.getElementById('rs');
+if(!r||r.error){o.innerHTML=`<div class="res"><div class="err">${r&&r.error||'تحقق من المدخلات'}</div></div>`;return}
+o.innerHTML=`<div class="res"><div class="g">${(r.results||[]).map(x=>`<div><small>${x.label}</small><b>${x.value} <span>${x.unit||''}</span></b></div>`).join('')}</div></div>
+${r.formula?`<div class="box2"><h6>المعادلة</h6><code>${r.formula}</code></div>`:''}${r.steps&&r.steps.length?`<div class="box2"><h6>الخطوات</h6>${r.steps.join('<br>')}</div>`:''}${(r.notes||[]).length?`<div class="box2"><h6>ملاحظات</h6>${r.notes.join('<br>')}</div>`:''}${(r.references||[]).length?`<div class="box2"><h6>المراجع</h6>${r.references.join(' · ')}</div>`:''}`;o.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const _detail=detail,_embed=embed;
+detail=function(k){if(k=='calc'){closeSheet();setTimeout(()=>go('calc'),250);return}_detail(k)};
+embed=function(k){if(k=='calc'){closeSheet();setTimeout(()=>go('calc'),250);return}_embed(k)};
+/* carousel slide effect */
+function carFx(h){const kids=[...h.children],c=h.getBoundingClientRect(),m=c.left+c.width/2;kids.forEach(k=>{const r=k.getBoundingClientRect(),d=Math.min(1,Math.abs(r.left+r.width/2-m)/r.width);k.style.transform=`scale(${1-.07*d})`;k.style.opacity=1-.35*d})}
+const _go=go;go=function(p){_go(p);document.querySelectorAll('.hs[id]').forEach(h=>{h.addEventListener('scroll',()=>carFx(h),{passive:true});carFx(h)})};
+document.querySelectorAll('.hs[id]').forEach(h=>{h.addEventListener('scroll',()=>carFx(h),{passive:true});carFx(h)});
+
+(function(){const q=new URLSearchParams(location.search);if(q.get('c'))setTimeout(()=>{calcOpen(q.get('c'));if(q.get('r'))setTimeout(()=>{document.querySelectorAll('.sb input').forEach(i=>{if(!i.value)i.value=q.get('r')});calcRun(q.get('c'))},800)},1100);if(q.get('t'))setTimeout(()=>go(q.get('t')),900)})();
