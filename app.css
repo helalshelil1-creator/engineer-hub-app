@@ -268,3 +268,21 @@ b,strong,.coin,.mng,.tag,.new,.sec a,.prof a,.ofl,.promo small,.tw span{font-wei
 p,.ban p,.wide p,.stats div{font-weight:400;line-height:1.7;color:inherit}
 .nav *,nav *{font-weight:500}
 .res b,.box2 h6,.stg b,.wide h4{font-weight:600}
+/* r16 edge-to-edge */
+#app{max-width:none!important;width:100%;margin:0!important}
+.nav{width:calc(100% - 8px)!important;max-width:none!important}
+.install{inset-inline:4px!important;max-width:none!important}
+.sheet{width:100%!important}
+.pad,.hs,.grid2,.big3,.cgrid,.cl,.chips{padding-inline:4px!important}
+.sec,.sec .sec{padding-inline:8px!important}
+.panel,.list,.icons,.srch,.promo,.subbar{margin-inline:4px!important}
+.subbar{width:calc(100% - 8px)!important}
+.sb .list{margin-inline:4px!important}
+.btns{margin-inline:4px!important}
+.art,.cnt{padding-inline:8px!important}
+.panel .hs,.panel .grid2{padding-inline:4px!important}
+.tiles4{padding-inline:2px!important;grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+.grid2,.cgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.big3{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media(min-width:700px){#app{box-shadow:none}}
