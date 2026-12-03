@@ -152,3 +152,12 @@ body::before{background:#22d3ee;left:calc(50% - 230px)}body::after{background:#f
 .res .err{background:#ef44444d;border-radius:12px;padding:10px;font-size:13px}
 .box2{margin:10px 14px;background:#f1f6fb;border-radius:16px;padding:12px;font-size:12.5px;line-height:1.9;color:#334155}.box2 h6{font:700 14px 'Aref Ruqaa',Cairo;margin-bottom:4px;color:var(--navy)}
 .box2 code{direction:ltr;display:block;text-align:left;font-weight:700}
+.cl{display:flex;flex-direction:column;gap:9px;padding:0 14px}
+.cr{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);border-radius:18px;padding:10px 12px;border:0;font-family:inherit;color:var(--tx);text-align:start;box-shadow:0 3px 10px #0a162812;transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.cr:active{transform:scale(.96)}.cr .ci{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none;box-shadow:inset 0 0 0 1.5px #fff8,0 4px 10px #0a162826}
+.cr b{flex:1;font-size:14px;line-height:1.35}.cr svg{width:15px;color:#94a3b8;flex:none}.cr small{display:block;color:var(--mu);font-weight:600;font-size:11px}
+.cnt{padding:0 18px 8px;color:var(--mu);font-size:12px;font-weight:700}
+.res .main{font:700 20px/1.5 'Aref Ruqaa',Cairo;direction:ltr;text-align:center;padding:6px 0 2px;word-break:break-word}
+.res .st{margin-top:8px;border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.7;background:#ffffff1f}.res .st.ok{background:#16a34a55}.res .st.warn{background:#f59e0b66}.res .st.bad{background:#ef444466}
+.box2 pre{white-space:pre-wrap;font:600 12.5px/1.9 Cairo;direction:ltr;text-align:left;margin:0}
+.chips{padding-bottom:10px}

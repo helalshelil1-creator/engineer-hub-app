@@ -134,4 +134,35 @@ function carFx(h){const kids=[...h.children],c=h.getBoundingClientRect(),m=c.lef
 const _go=go;go=function(p){_go(p);document.querySelectorAll('.hs[id]').forEach(h=>{h.addEventListener('scroll',()=>carFx(h),{passive:true});carFx(h)})};
 document.querySelectorAll('.hs[id]').forEach(h=>{h.addEventListener('scroll',()=>carFx(h),{passive:true});carFx(h)});
 
-(function(){const q=new URLSearchParams(location.search);if(q.get('c'))setTimeout(()=>{calcOpen(q.get('c'));if(q.get('r'))setTimeout(()=>{document.querySelectorAll('.sb input').forEach(i=>{if(!i.value)i.value=q.get('r')});calcRun(q.get('c'))},800)},1100);if(q.get('t'))setTimeout(()=>go(q.get('t')),900)})();
+(function(){const q=new URLSearchParams(location.search);if(q.get('c'))setTimeout(()=>{calcOpen(q.get('c'));if(q.get('r'))setTimeout(()=>calcRun(q.get('c')),800)},1100);if(q.get('t'))setTimeout(()=>go(q.get('t')),900)})();
+/* ===== unified native calculators (hub + data) ===== */
+const GROUPS=[['elec','كهرباء','⚡','linear-gradient(135deg,#fde68a,#f59e0b)',/volt|cable|current|power3|transformer|generator|ups|lux|busbar|cap|motor|shortC|pf|earth|insul|rcd|conduit|thd|ev|panel|demand|energyCost|lightning|bend|adiabatic|maxCable|conductor|solarDc|luxO|lighting|tray|lift|battery|simplePayback|pvArray|solarBattery|transformerEff/i],
+['fire','حريق وإنذار','🔥','linear-gradient(135deg,#fca5a5,#dc2626)',/fire|sprinkler|standpipe|hydrant|alarm|detector/i],
+['hvac','تكييف وتهوية','❄️','linear-gradient(135deg,#a5f3fc,#0891b2)',/duct|ach|vent|fan|air|cool|chill|cop|eer|dew|heat|mixed|grille|co2|wallU|boiler|lmtd|condens|fresh|orifice|gas/i],
+['plumb','صحي ومياه','💧','linear-gradient(135deg,#bfdbfe,#2563eb)',/pipe|pump|tank|water|pressure|drain|rain|flow|valve|npsh|head|hazen|manning|sump|chlor|zones|floor|expansion|hotWater|dhw|instant|stair|tower|gravity|hammer|static|sprink/i]];
+const OTHER=['misc','أخرى وتحويلات','🧮','linear-gradient(135deg,#ddd6fe,#7c3aed)'];
+function grp(id,name){const s=id+' '+name;for(const g of GROUPS){if(g[4].test(s))return g}return null}
+const ALL=[];
+Object.keys(HCALCS).forEach(k=>{const c=HCALCS[k];let g=grp(k,c.name);if(/convert|Convert/.test(k)||/تحويل/.test(c.name))g=null;if(/fire|Alarm/.test(k)&&g&&g[0]!='fire')g=GROUPS[1];
+const gg=g||OTHER;ALL.push({id:'h_'+k,key:k,kind:'h',name:c.name,cat:gg[0],gname:gg[1],em:gg[2],bg:gg[3],fields:c.fields,run:c.run})});
+CALCULATORS.filter(c=>c.inputs&&(c.category=='takeoff'||c.category=='construction'||['lighting-design','battery-bank','water-demand'].includes(c.id))).forEach(c=>ALL.push({id:'d_'+c.id,key:c.id,kind:'d',name:c.name,cat:'build',gname:'كميات وإنشاءات',em:'🏗️',bg:'linear-gradient(135deg,#fed7aa,#ea580c)',desc:c.desc,inputs:c.inputs,calculate:c.calculate,img:c.img}));
+const CATS=[...GROUPS.map(g=>[g[0],g[1]]),['build','كميات وإنشاءات'],['misc','أخرى وتحويلات']];
+function ccards(){const L=ALL.filter(c=>(!ccat||c.cat==ccat)&&(!cq||c.name.toLowerCase().includes(cq.toLowerCase())));
+return `<div class="cnt">${L.length} حاسبة</div><div class="cl">${L.map(c=>`<button class="cr" onclick="calcOpen('${c.id}')"><span class="ci" style="background:${c.bg}">${c.em}</span><b>${c.name}<small>${c.gname}</small></b>${I.ch}</button>`).join('')||'<p class="foot">لا توجد نتائج</p>'}</div>`}
+V.calc=()=>`<div class="ttl">الحاسبات</div><div class="srch">${I.search}<input placeholder="ابحث في ${ALL.length} حاسبة" oninput="cq=this.value;document.getElementById('cg').innerHTML=ccards()"></div>
+<div class="chips"><button class="chip ${ccat?'':'on'}" onclick="cset(this,'')">الكل</button>${CATS.map(k=>`<button class="chip ${ccat==k[0]?'on':''}" onclick="cset(this,'${k[0]}')">${k[1]}</button>`).join('')}</div>
+<div id="cg">${ccards()}</div><div class="note">${I.shield}<div><b>احسب بأمان</b>راجع النتائج مع الكود المعتمد قبل التنفيذ. هذه حاسبات تقديرية.</div></div>`;
+function cset(b,k){ccat=k;document.querySelectorAll('.chips .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('cg').innerHTML=ccards()}
+function fieldHTML(i,id){const lab=i.label,u=i.unit?`<em>(${i.unit})</em>`:'',d=i.def!==undefined?i.def:i.default;
+if(i.type=='select'){const o=i.opts?i.opts:i.options.map(x=>[x.value,x.label]);return `<div class="fld"><label>${lab} ${u}</label><select id="f_${id}">${o.map(x=>`<option value="${x[0]}" ${d==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>`}
+return `<div class="fld"><label>${lab} ${u}</label><input id="f_${id}" type="number" inputmode="decimal" step="any" ${i.min!==undefined?`min="${i.min}"`:''} ${i.max!==undefined?`max="${i.max}"`:''} value="${d!==undefined?d:''}" placeholder="${i.placeholder||''}"></div>`}
+calcOpen=function(id){const c=ALL.find(x=>x.id==id);const F=c.kind=='h'?c.fields.map(f=>fieldHTML(f,f.k)):c.inputs.map(f=>fieldHTML(f,f.id));
+openSheet(c.name,`<div class="hero" style="background:${c.bg};aspect-ratio:2.6;display:grid;place-items:center"><span style="font-size:56px;position:relative;z-index:1">${c.em}</span><h4>${c.name}</h4></div>${c.desc?`<p class="d">${c.desc}</p>`:''}${F.join('')}<button class="cta" onclick="calcRun('${id}')">${I.bolt} احسب</button><div id="rs"></div>`)};
+calcRun=function(id){const c=ALL.find(x=>x.id==id),v={};const fs=c.kind=='h'?c.fields.map(f=>[f.k,f]):c.inputs.map(f=>[f.id,f]);
+fs.forEach(([k,f])=>{const e=document.getElementById('f_'+k);v[k]=(f.type=='select'||c.kind=='d')?e.value:(e.value===''?NaN:Number(e.value))});
+const o=document.getElementById('rs');let r;try{r=c.kind=='h'?c.run(v):c.calculate(v)}catch(e){r={error:'تحقق من المدخلات'}}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+if(!r||r.error){o.innerHTML=`<div class="res"><div class="err">${esc(r&&r.error||'تحقق من المدخلات')}</div></div>`}
+else if(c.kind=='h'){const bad=Object.values(v).some(x=>typeof x=='number'&&isNaN(x));o.innerHTML=bad?`<div class="res"><div class="err">أكمل كل الحقول بأرقام صحيحة</div></div>`:`<div class="res"><div class="main">${esc(r.main)}</div>${r.note?`<div class="st ${r.status||''}">${esc(r.note)}</div>`:''}</div>${r.steps?`<div class="box2"><h6>الخطوات</h6><pre>${esc(r.steps)}</pre></div>`:''}`}
+else o.innerHTML=`<div class="res"><div class="g">${(r.results||[]).map(x=>`<div><small>${esc(x.label)}</small><b>${esc(x.value)} <span>${x.unit||''}</span></b></div>`).join('')}</div></div>${r.formula?`<div class="box2"><h6>المعادلة</h6><code>${esc(r.formula)}</code></div>`:''}${r.steps&&r.steps.length?`<div class="box2"><h6>الخطوات</h6>${r.steps.map(esc).join('<br>')}</div>`:''}${(r.notes||[]).length?`<div class="box2"><h6>ملاحظات</h6>${r.notes.map(esc).join('<br>')}</div>`:''}${(r.references||[]).length?`<div class="box2"><h6>المراجع</h6>${r.references.map(esc).join(' · ')}</div>`:''}`;
+o.scrollIntoView({behavior:'smooth',block:'nearest'})};
