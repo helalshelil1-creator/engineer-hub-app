@@ -100,3 +100,4 @@ h2,h3,.rq{font-family:'Aref Ruqaa',Cairo,serif}
 .srch svg{width:20px;height:20px;flex:none;color:#64748b}
 .hi{flex:1 1 0}.hi>svg{display:none}.hi small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hi b{white-space:nowrap}
 .hi img.lg{height:30px;max-width:92px}
+.tile b{font-size:13px}.tile img{width:46px;height:46px}.new{top:6px;font-size:9px;padding:1px 22px}
