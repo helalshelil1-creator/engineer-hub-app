@@ -76,13 +76,13 @@ more:()=>`<div class="ttl">المزيد<span class="ib">${I.cog}</span></div><di
 <div class="list"><h3>خدمات أخرى</h3>${row('sim','محاكي دوائر الكنترول')}${row('int','أكاديمية المقابلات')}${row('career','المسار المهني')}${row('dash','لوحة التحكم')}${row('set','الإعدادات')}<a class="row" href="https://wa.me/201124169656"><img src="images/icon-192.png" alt="">تواصل واتساب${I.ch}</a></div><div class="foot">Engineer Hub</div>`};
 const N=[['home','الرئيسية','home'],['services','الخدمات','grid'],['calc','الحاسبات','calc'],['library','المكتبة','book'],['more','المزيد','more']];
 let cur='home',tm;
-function go(p){cur=p;history.replaceState(0,'','#'+p);const v=document.getElementById('view');v.innerHTML=`<div class="fade">${V[p]()}</div>`;scrollTo(0,0);
+function go(p){if(!Object.prototype.hasOwnProperty.call(V,p)||typeof V[p]!=='function')p='home';cur=p;history.replaceState(0,'','#'+p);const v=document.getElementById('view');v.innerHTML=`<div class="fade">${V[p]()}</div>`;scrollTo(0,0);
 document.getElementById('nav').innerHTML=N.map(n=>`<button class="${n[0]==p?'on':''}" onclick="go('${n[0]}')">${I[n[2]]}${n[1]}</button>`).join('');
 document.querySelectorAll('.hs[id]').forEach(h=>{const d=document.querySelector(`.dots[data-for=${h.id}] `).children;h.onscroll=()=>{const w=h.firstElementChild.offsetWidth+10;const i=Math.min(d.length-1,Math.max(0,Math.round(Math.abs(h.scrollLeft)/w)));[...d].forEach((x,j)=>x.classList.toggle('on',i==j))}});
 clearInterval(tm);const c=document.getElementById('c1');if(c)tm=setInterval(()=>{const w=c.firstElementChild.offsetWidth+10,n=c.children.length;let i=Math.round(Math.abs(c.scrollLeft)/w)+1;if(i>=n)i=0;c.scrollTo({left:(document.dir=='rtl'?-1:1)*i*w,behavior:'smooth'})},3500)}
 let cat='';function filt(){const q=document.getElementById('q').value.trim();document.querySelectorAll('#ll .row').forEach(r=>r.style.display=(r.textContent.includes(q)&&r.textContent.includes(cat))?'':'none')}
 function chip(b,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=c;filt()}
 setTimeout(()=>{const o=document.getElementById('splash');o&&o.classList.add('out');setTimeout(()=>o&&o.remove(),500)},900);
-go((location.hash||'#home').slice(1) in V?location.hash.slice(1):'home');
+go(location.hash.slice(1));
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const d=document.createElement('div');d.className='install';d.style.display='flex';d.innerHTML='ثبّت التطبيق على هاتفك <button>تثبيت</button>';d.onclick=()=>{dp.prompt();d.remove()};document.body.append(d)});
