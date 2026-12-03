@@ -181,3 +181,8 @@ body::before{background:#22d3ee;left:calc(50% - 230px)}body::after{background:#f
 .kc h6::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-inline-end:8px}
 .gt{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;display:block;overflow-x:auto}.gt td,.gt th{border:1px solid #dbe5ef;padding:5px 8px;white-space:nowrap;text-align:start}.gt th{background:#eaf3fa}
 .lab{font-size:10.5px;color:var(--mu);font-weight:700;margin-top:4px;text-transform:capitalize}
+.gt td,.gt th{white-space:normal;padding:4px 6px;font-size:11px}
+.crow img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none}
+.sb .cr img{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none}
+.star{width:34px;height:34px;border-radius:50%;border:0;background:#eef3f9;color:#94a3b8;display:grid;place-items:center}.star.on{color:#f59e0b;background:#fef3c7}.star svg{width:18px;height:18px;fill:currentColor}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}.stg div{background:linear-gradient(135deg,#fff,#e6f6fb);border-radius:18px;padding:14px;box-shadow:0 3px 10px #0a162812}.stg b{display:block;font:700 26px 'Aref Ruqaa',Cairo;color:var(--navy)}.stg small{color:var(--mu);font-weight:700}
