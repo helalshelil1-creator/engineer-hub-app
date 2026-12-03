@@ -211,3 +211,7 @@ body.sc .ttl{background:rgba(236,246,252,.72);backdrop-filter:blur(18px);-webkit
 .fab.on{opacity:1;transform:none;pointer-events:auto}.fab svg{width:20px;height:20px}.fab:active{transform:scale(.9)}
 .tile img{width:64px!important;height:64px!important}.tile b{font-size:14px!important}.tile{min-height:84px}
 .ban h4{font-size:19px!important}
+#view{padding-bottom:170px!important}
+.install .ix{margin-inline-start:4px}
+.ofl{margin-inline-start:auto;margin-inline-end:8px;font-size:12px;font-weight:800;color:#0891b2;text-decoration:underline;white-space:nowrap}
+.fab{z-index:30!important}
