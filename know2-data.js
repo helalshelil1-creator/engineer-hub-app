@@ -1411,7 +1411,7 @@ try{window.YOUTUBE_CHANNELS=[
   {n:'The Engineering Mindset', c:'Educational', lang:'EN', spec:'Electrical · MEP · HVAC', url:'https://www.youtube.com/@EngineeringMindset', verified:'2026-01'},
   {n:'Electrical Engineering Portal', c:'Educational', lang:'EN', spec:'Electrical Design', url:'https://www.youtube.com/@EEP', verified:'2026-01'},
   {n:'AutoCAD by Autodesk', c:'Official', lang:'EN', spec:'AutoCAD', url:'https://www.youtube.com/@AutoCAD', verified:'2026-01'},
-  {n:'DIALux', c:'Official', lang:'EN/DE', spec:'Lighting Design', url:'https://www.youtube.com/@DIALux', verified:'2026-01'},
+  {n:'DIALux', c:'Official', lang:'EN/DE', spec:'Lighting Design', url:'https://www.dialux.com/en-GB/', verified:'2026-01'},
   {n:'Navisworks by Autodesk', c:'Official', lang:'EN', spec:'Clash Detection · BIM', url:'https://www.youtube.com/@AutodeskBIM', verified:'2026-01'},
   {n:'ETAP', c:'Official', lang:'EN', spec:'Power System Analysis', url:'https://www.youtube.com/@ETAPSoftware', verified:'2026-01'},
   {n:'Schneider Electric', c:'Vendor', lang:'Multi', spec:'LV · MV · Automation', url:'https://www.youtube.com/@SchneiderElectric', verified:'2026-01'},
