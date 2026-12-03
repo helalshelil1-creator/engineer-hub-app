@@ -1,0 +1,88 @@
+const H='https://hiilal.vercel.app/',SIM='https://control-circuit-simulator-6ary.vercel.app/',NQ='https://alnaqeeb-group.vercel.app/';
+const hub=s=>H+'mep-hub/index.html#'+s;
+const I={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>',
+more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.600l6.200-.9z"/></svg>',
+cog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+ch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+chd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+pin:'<svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+bolt:'<svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'};
+const T={ // title,img,url
+elec:['الهندسة الكهربائية','assets/hub/electrical.webp',hub('electrical')],mep:['هندسة MEP','assets/hub/v3/mep.webp',hub('mep')],
+calc:['الحاسبات الهندسية','assets/hub/v2/calculators.webp',H+'calculators.html'],sim:['محاكي دوائر الكنترول','assets/hub/v3/bms.webp',SIM],
+fire:['مكافحة الحريق','assets/hub/fire-fighting.webp',hub('fire-fighting')],alarm:['إنذار الحريق','assets/hub/fire-alarm.webp',hub('fire-alarm')],
+hvac:['تنسيق التكييف','assets/hub/hvac.webp',hub('hvac')],plumb:['تنسيق الصحي','assets/hub/plumbing.webp',hub('plumbing')],
+power:['أنظمة القوى','assets/hub/power.webp',hub('power')],light:['الإضاءة','assets/hub/lighting.webp',hub('lighting')],
+lv:['الجهد المنخفض','assets/hub/lv.webp',hub('lv')],mv:['الجهد المتوسط','assets/hub/v3/mv.webp',hub('mv')],
+earth:['التأريض والصواعق','assets/hub/earthing.webp',hub('earthing')],cable:['إدارة الكابلات','assets/hub/cables.webp',hub('cables')],
+gen:['المولدات والـUPS','assets/hub/generator.webp',hub('generator')],solar:['الطاقة الشمسية','assets/hub/solar.webp',hub('solar')],
+elv:['أنظمة ELV','assets/hub/v3/elv.webp',hub('elv')],bim:['نمذجة BIM','assets/hub/bim.webp',hub('bim')],
+acad:['أوتوكاد','assets/hub/v3/autocad.webp',hub('autocad')],revit:['ريفيت','assets/hub/v3/revit.webp',hub('revit')],
+soft:['أكاديمية البرامج','assets/hub/v3/software-academy.webp',hub('software-academy')],codes:['الأكواد والمعايير','assets/hub/v3/codes.webp',H+'codes.html'],
+boq:['BOQ والحصر','assets/hub/v3/boq.webp',hub('boq')],qa:['الجودة QA/QC','assets/hub/v3/qa-qc.webp',hub('qa-qc')],
+test:['الاختبارات والتشغيل','assets/hub/testing.webp',hub('testing')],lib:['المكتبة الهندسية','assets/hub/library.webp',hub('library')],
+int:['أكاديمية المقابلات','assets/hub/v2/interview.webp',hub('interview')],career:['مركز المسار المهني','assets/hub/v2/career.webp',hub('career')],
+cards:['البطاقات','assets/hub/v2/flashcards.webp',hub('flashcards')],proj:['مساحة المشاريع','assets/hub/v2/projects.webp',H+'projects.html'],
+tech:['المكتب الفني','assets/hub/v2/technical-office.webp',hub('technical-office')],design:['مكتب التصميم','assets/hub/v3/design-office.webp',hub('design-office')],
+site:['التنفيذ بالموقع','assets/hub/v3/site-execution.webp',hub('site-execution')],check:['قوائم الفحص','assets/hub/v3/checklists.webp',hub('checklists')],
+meth:['منهجيات التنفيذ','assets/hub/v3/method-statements.webp',hub('method-statements')],sub:['اعتمادات المواد','assets/hub/v3/submittals.webp',hub('submittals')],
+shop:['مخططات التنفيذ','assets/hub/v3/shop-drawings.webp',hub('shop-drawings')],rfi:['RFI والتقارير','assets/hub/v3/rfi.webp',hub('rfi')],
+det:['التفاصيل الهندسية','assets/hub/v3/details.webp',hub('details')],mist:['الأخطاء الشائعة','assets/hub/v3/mistakes.webp',hub('mistakes')],
+res:['دليل المصادر','assets/hub/v3/resources.webp',hub('resources')],dash:['لوحة التحكم','assets/hub/v3/dashboard.webp',hub('dashboard')],
+fav:['المفضلة','assets/hub/v3/favorites.webp',H+'favorites.html'],set:['الإعدادات','assets/hub/v3/settings.webp',hub('settings')],
+nq:['النقيب جروب','images/alamein.jpg',NQ],prod:['المنتجات والمواصفات','assets/hub/cables.webp',H+'products.html'],
+spec:['المواصفات الفنية','assets/hub/v3/details.webp',H+'specs.html'],enc:['الموسوعة الهندسية','assets/hub/library.webp',H+'encyclopedia.html'],
+theory:['النظري والشروحات','assets/hub/v3/resources.webp',H+'theory.html'],tools:['أدوات إضافية','assets/hub/v2/calculators.webp',H+'tools.html'],
+dist:['ملف التوزيع','assets/hub/lv.webp',H+'tools/distribution.html'],content:['الدورات والمحتوى','assets/hub/v2/career.webp',H+'content.html']};
+const a=(k,c,x='')=>{const t=T[k];return `<a class="${c}" href="${t[2]}" ${x}>`};
+const ic=k=>`<a class="ic" href="${T[k][2]}"><i style="background-image:url(${T[k][1]})"></i><span>${T[k][0].split(' ').slice(0,2).join(' ')}</span></a>`;
+const ban=(k,tag,t,p)=>`<a class="ban" href="${T[k][2]}" style="background-image:url(${T[k][1]})"><div>${tag?`<span class="tag">${tag}</span>`:''}<h4>${t}</h4><p>${p}</p></div></a>`;
+const tile=(k,n)=>`<a class="tile" href="${T[k][2]}">${n?'<span class="new">جديد</span>':''}<img src="${T[k][1]}" alt="" loading="lazy"><b>${T[k][0]}</b>${I.ch}</a>`;
+const t4=(k,sm)=>`<a class="t4 ${sm?'sm':''}" href="${T[k][2]}"><img src="${T[k][1]}" alt="" loading="lazy">${T[k][0]}</a>`;
+const sec=(t,k)=>`<div class="sec"><h3>${t}</h3>${k?`<a href="${T[k][2]}">استكشف الكل</a>`:''}</div>`;
+const bans=(id,items)=>`<div class="hs" id="${id}">${items.join('')}</div><div class="dots" data-for="${id}">${items.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+const row=(k,t)=>`<a class="row" href="${T[k][2]}"><img src="${T[k][1]}" alt="">${t||T[k][0]}${I.ch}</a>`;
+const topbar=`<div class="top"><div class="hi"><img class="lg" src="images/nq-logo.png" alt="النقيب جروب"><div style="flex:1;min-width:0"><b>أهلاً م. هلال</b><small>رئيس مجلس الإدارة والرئيس التنفيذي</small></div>${I.chd}</div><button class="ib" onclick="go('library')">${I.search}</button><a class="ib" href="${T.fav[2]}">${I.star}</a><button class="ib">${I.bell}</button></div>`;
+const V={
+home:()=>topbar+`<div class="loc"><div class="pill">${I.pin} القاهرة، مصر · مكتب هندسي</div><span class="coin">152 حاسبة</span></div>
+<div class="icons">${['calc','sim','fire','alarm','hvac','plumb','lv','solar','codes'].map(ic).join('')}</div>
+<div class="usage"><div class="h"><i class="dot"></i>مركز الحاسبات الهندسية<button class="mng" onclick="go('calc')">${I.cog} إدارة</button><span class="chev">${I.ch}</span></div>
+<div class="stats"><div><b>152</b>حاسبة جاهزة<br><small>من 200 هدف</small></div><div style="text-align:end"><b>45</b>بطاقة في المكتبة</div></div><div class="bar"><i></i></div>
+<div class="meta"><span>⟳ محدّث الآن</span><span>تتجدد الأسعار: كل أسبوع</span></div>
+<div class="bal"><div class="b">آخر تحديث<br><b>الأسعار</b></div><a class="rc" href="${T.calc[2]}">${I.bolt} افتح الحاسبات<span class="chev">${I.ch}</span></a></div></div>
+${sec('الجديد')}${bans('c1',[ban('sim','جديد','محاكي دوائر الكنترول','ركّب الدوائر وشغّلها وشوف الأعطال','sim'),ban('calc','','حاسبات تيار القصر والتأريض','معامل التنوع ومقاومة التأريض','calc'),ban('boq','','مقايسة الحريق BOQ','أسعار السوق المصري كل أسبوع'),ban('int','','أكاديمية المقابلات','أسئلة مهندسي الكهرباء والميكانيكا')])}
+${sec('عالم الهندسة')}<div class="grid2">${tile('sim',1)}${tile('elec')}${tile('mep')}${tile('boq')}</div>
+${sec('المتجر الهندسي','prod')}${bans('c2',[ban('prod','خصومات','المنتجات والمواصفات','كابلات ولوحات وقواطع'),ban('spec','جديد','المواصفات الفنية','أحدث البيانات الفنية'),ban('cable','','إدارة الكابلات','جداول واختيار المقاطع')])}
+<div class="panel">${sec('الأنظمة والخدمات','tools')}<div class="tiles4">${['power','light','lv','mv','earth','cable','gen','solar'].map(k=>t4(k)).join('')}</div>
+${sec('التنفيذ','site')}<div class="hs">${['tech','site','check','meth'].map(k=>`<a class="ord" href="${T[k][2]}" style="background-image:url(${T[k][1]})"><b>${T[k][0]}</b></a>`).join('')}</div>
+<div class="tiles4" style="margin-top:12px">${['fire','alarm','hvac','plumb'].map(k=>t4(k,1)).join('')}</div></div>
+${sec('الكورسات والدروس','content')}<div class="hs" style="gap:12px">${['revit','acad','soft','cards','int','career'].map((k,i)=>`<a class="cp" href="${T[k][2]}"><div style="background-image:url(${T[k][1]})"><em>${['جديد','مجاني','مجاني','جديد','مجاني','جديد'][i]}</em></div>${T[k][0]}</a>`).join('')}</div>
+${sec('المشاريع والأعمال','proj')}<div class="hs">${['nq','proj','dist'].map(k=>`<a class="wide" href="${T[k][2]}" style="background-image:url(${T[k][1]})"><div><h4>${T[k][0]}</h4><p>${{nq:'مقاولات عمومية وأعمال كهروميكانيكال',proj:'مساحة مشاريعك',dist:'مخطط التوزيع والـSLD'}[k]}</p></div></a>`).join('')}</div>
+<div class="panel">${sec('أدوات المكتب','dash')}<div class="grid2" style="padding-top:2px">${['qa','test','rfi','sub'].map(k=>tile(k)).join('')}</div></div>
+${sec('المكتبة الهندسية','lib')}<div class="hs">${['lib','codes','enc'].map(k=>`<a class="wide" href="${T[k][2]}" style="background-image:url(${T[k][1]})"><div><h4>${T[k][0]}</h4><p>مراجع وأكواد وشروحات</p></div></a>`).join('')}</div><div class="foot">م. هلال شليل · Engineer Hub</div>`,
+services:()=>`<div class="ttl">الخدمات</div>`+['الأنظمة الكهربائية|power,light,lv,mv,earth,cable,gen,solar','الحريق والميكانيك|fire,alarm,hvac,plumb,elv,bms','التصميم والبرامج|design,bim,acad,revit,soft,shop','التنفيذ والجودة|tech,site,check,meth,sub,qa,test,rfi'].map(s=>{const[t,l]=s.split('|');return `<div class="panel">${sec(t)}<div class="tiles4">${l.split(',').filter(k=>T[k]).map(k=>t4(k)).join('')}</div></div>`}).join('')+'<div style="height:10px"></div>',
+calc:()=>`<div class="ttl">الحاسبات</div><div class="big3">${['calc','cable','earth'].map(k=>`<a href="${T[k][2]}" style="background-image:url(${T[k][1]})"><span>${T[k][0]}</span></a>`).join('')}</div>${sec('حاسبات وأدوات')}<div class="list">${['calc','sim','cable','boq','dist','tools','prod'].map(k=>row(k)).join('')}</div><div class="note">${I.shield}<div><b>احسب بأمان</b>راجع النتائج مع الكود المعتمد قبل التنفيذ.</div></div>`,
+library:()=>`<div class="ttl">المكتبة</div><div class="srch">${I.search}<input id="q" placeholder="ابحث في المكتبة والكورسات" oninput="filt()"></div><div class="chips"><button class="chip on" onclick="chip(this,'')">الكل</button><button class="chip" onclick="chip(this,'كود')">أكواد</button><button class="chip" onclick="chip(this,'مقابلات')">مقابلات</button><button class="chip" onclick="chip(this,'كورس')">كورسات</button></div><div class="list" id="ll">${[...new Set(Object.keys(T).map(k=>T[k][0]))].map(t=>row(Object.keys(T).find(k=>T[k][0]==t))).join('')}</div>`,
+more:()=>`<div class="ttl">المزيد<span class="ib">${I.cog}</span></div><div class="prof"><img src="images/icon-192.png" alt=""><div><b>م. هلال شليل</b><small>01124169656</small></div><a href="https://wa.me/201124169656">واتساب</a></div>
+<div class="big3">${['fav','proj','nq'].map(k=>`<a href="${T[k][2]}" style="background-image:url(${T[k][1]})"><span>${{fav:'المفضلة',proj:'مشاريعي',nq:'النقيب'}[k]}</span></a>`).join('')}</div>
+<div class="note">${I.shield}<div><b>حافظ على بياناتك.</b>لا تشارك كلمات المرور أو رموز التحقق مع أي شخص.</div></div>
+<div class="list"><h3>خدمات أخرى</h3>${row('sim','محاكي دوائر الكنترول')}${row('int','أكاديمية المقابلات')}${row('career','المسار المهني')}${row('dash','لوحة التحكم')}${row('set','الإعدادات')}<a class="row" href="https://wa.me/201124169656"><img src="images/icon-192.png" alt="">تواصل واتساب${I.ch}</a></div><div class="foot">Engineer Hub</div>`};
+const N=[['home','الرئيسية','home'],['services','الخدمات','grid'],['calc','الحاسبات','calc'],['library','المكتبة','book'],['more','المزيد','more']];
+let cur='home',tm;
+function go(p){cur=p;history.replaceState(0,'','#'+p);const v=document.getElementById('view');v.innerHTML=`<div class="fade">${V[p]()}</div>`;scrollTo(0,0);
+document.getElementById('nav').innerHTML=N.map(n=>`<button class="${n[0]==p?'on':''}" onclick="go('${n[0]}')">${I[n[2]]}${n[1]}</button>`).join('');
+document.querySelectorAll('.hs[id]').forEach(h=>{const d=document.querySelector(`.dots[data-for=${h.id}] `).children;h.onscroll=()=>{const w=h.firstElementChild.offsetWidth+10;const i=Math.min(d.length-1,Math.max(0,Math.round(Math.abs(h.scrollLeft)/w)));[...d].forEach((x,j)=>x.classList.toggle('on',i==j))}});
+clearInterval(tm);const c=document.getElementById('c1');if(c)tm=setInterval(()=>{const w=c.firstElementChild.offsetWidth+10,n=c.children.length;let i=Math.round(Math.abs(c.scrollLeft)/w)+1;if(i>=n)i=0;c.scrollTo({left:(document.dir=='rtl'?-1:1)*i*w,behavior:'smooth'})},3500)}
+let cat='';function filt(){const q=document.getElementById('q').value.trim();document.querySelectorAll('#ll .row').forEach(r=>r.style.display=(r.textContent.includes(q)&&r.textContent.includes(cat))?'':'none')}
+function chip(b,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=c;filt()}
+setTimeout(()=>{const o=document.getElementById('splash');o&&o.classList.add('out');setTimeout(()=>o&&o.remove(),500)},900);
+go((location.hash||'#home').slice(1) in V?location.hash.slice(1):'home');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const d=document.createElement('div');d.className='install';d.style.display='flex';d.innerHTML='ثبّت التطبيق على هاتفك <button>تثبيت</button>';d.onclick=()=>{dp.prompt();d.remove()};document.body.append(d)});
