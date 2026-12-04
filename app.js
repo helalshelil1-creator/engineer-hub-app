@@ -302,3 +302,4 @@ const _em10=embed;embed=function(k){_em10(k);const h=document.querySelector('.sh
 
 /* ===== round 13: video-fidelity pass ===== */
 (function(){const _g=go;go=function(p){_g(p);if(window.__skFirst){const a=document.getElementById('app'),o=document.createElement('div');o.className='skl';o.innerHTML='<i style="height:34px;border-radius:18px"></i><i style="height:150px"></i><i style="height:110px"></i><i style="height:180px"></i>';a.append(o);setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),260)},300)}window.__skFirst=1};})();
+;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;const h=a.getAttribute('href');if(/^https?:/.test(h)&&!a.target){a.target='_blank';a.rel='noopener'}},false);
